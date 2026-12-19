@@ -1,10 +1,9 @@
-"""灵签抽签插件。
+"""天天灵签抽签插件。
 
-数据以 https://www.ttlingqian.com/ 为主来源，并用 https://www.linglingqian.com/
-和 https://m.junzige.cn/lingqian/ 对照补缺，全部统一为简体中文：
-- 37 个常规灵签系列，共 2616 签（相同签文的寺庙签种已合并为别名，含黄大仙第 100 签补自 linglingqian、月老签王）；
-- 文王神卦 64 个问事项目 × 8 爻 = 512 条卦辞（站点标注 888 为最大卦号）；
-- 已排除已有的浅草寺抽签、金钱卦、诸葛神算。
+以 ttlingqian.com 为主来源，结合 linglingqian.com、君子阁和周易网补充、核对；
+数据统一为简体中文。当前包含 37 个常规灵签系列、2616 支签，以及文王神卦
+64 个问事项目 × 8 爻的 512 条卦辞。相同签文系列按别名合并。
+与已有诸葛神算、金钱卦、浅草寺插件重复的签种不收入本插件。
 支持标准 command 指令、内联键盘按钮和按钮回调。
 """
 
@@ -30,8 +29,6 @@ from .buttons import (
 PLUGIN_DIR = Path(__file__).parent
 DATA_FILE = PLUGIN_DIR / "lingqian_data.json"
 
-DEFAULT_PAGE_CHARS = 900
-MAX_PAGES = 20
 MAX_LAST_USERS = 2000
 
 # 文王神卦：随机数取余 -> 八卦方位 -> 卦号，逻辑与来源站 wenwang.js 完全一致。
@@ -110,8 +107,8 @@ def wenwang_recno(wz: int, bw: int) -> int:
 @register(
     "astrbot_plugin_lingqian",
     "雨爲",
-    "天天灵签：观音/月老/关帝/文王神卦等 18 种灵签，支持按钮交互",
-    "v1.0.0",
+    "天天灵签：38 种灵签和文王神卦，支持按钮交互",
+    "v1.4.0",
 )
 class LingqianPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig | None = None):
@@ -158,13 +155,6 @@ class LingqianPlugin(Star):
 
     # ---------- 小工具 ----------
 
-    def _page_chars(self) -> int:
-        try:
-            value = int(self.config.get("page_chars", DEFAULT_PAGE_CHARS))
-            return max(300, min(1500, value))
-        except (TypeError, ValueError):
-            return DEFAULT_PAGE_CHARS
-
     @staticmethod
     def _user_key(event: AstrMessageEvent) -> tuple[str, str]:
         try:
@@ -201,32 +191,6 @@ class LingqianPlugin(Star):
             if not text or candidate.startswith(text):
                 text = candidate
         return text.strip()
-
-    @staticmethod
-    def _paginate(text: str, limit: int) -> list[str]:
-        lines = str(text or "").split("\n")
-        pages: list[str] = []
-        cur: list[str] = []
-        cur_len = 0
-        for line in lines:
-            while len(line) > limit:
-                if cur:
-                    pages.append("\n".join(cur))
-                    cur, cur_len = [], 0
-                pages.append(line[:limit])
-                line = line[limit:]
-                if len(pages) >= MAX_PAGES:
-                    return pages
-            if cur and cur_len + len(line) + 1 > limit:
-                pages.append("\n".join(cur))
-                cur, cur_len = [], 0
-            cur.append(line)
-            cur_len += len(line) + 1
-            if len(pages) >= MAX_PAGES:
-                break
-        if cur and len(pages) < MAX_PAGES:
-            pages.append("\n".join(cur))
-        return pages or [""]
 
     # ---------- 菜单与按钮 ----------
 
@@ -347,7 +311,7 @@ class LingqianPlugin(Star):
         "碧仙注": "🖋️", "解签": "🔍", "释义": "🔍", "签语": "🗣️",
         "故事": "📚", "仙机": "🧿", "签名": "🏷️", "白话": "🗨️",
         "白话解释": "🗨️", "白话浅释": "🗨️", "注": "📌", "问事": "❓",
-        "感应数": "🔢", "释解": "🔍", "诗解": "📜",
+        "感应数": "🔢", "释解": "🔍", "诗解": "📜", "解释": "📝", "概述": "📋", "吉凶解签": "🔍",
     }
 
     @classmethod
@@ -502,7 +466,7 @@ class LingqianPlugin(Star):
 
         yield event.plain_result(
             "没找到这个签种～\n"
-            "发送「灵签列表」查看全部 18 种灵签。\n"
+            "发送「灵签列表」查看全部 38 种灵签。\n"
             "例如：灵签 观音　灵签 月老 25　灵签 文王 婚姻　灵签 随机"
         )
 

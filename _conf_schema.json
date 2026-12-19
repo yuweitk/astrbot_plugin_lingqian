@@ -1,0 +1,126 @@
+{
+  "default_category": {
+    "description": "默认签种",
+    "hint": "没写签种时使用；填写签种 id，如 guanyin、yuelao。想沿用上次抽过的签种会自动记忆。",
+    "type": "string",
+    "default": "guanyin"
+  },
+  "buttons": {
+    "description": "消息按钮",
+    "hint": "可自由增删改按钮。相同行号的按钮排在同一行，最多 5 行、每行 5 个。动作类型见各字段说明。",
+    "type": "template_list",
+    "default": [
+      {
+        "__template_key": "button",
+        "id": "again",
+        "label": "再抽",
+        "action": "command",
+        "value": "灵签",
+        "style": "primary",
+        "row": 0
+      },
+      {
+        "__template_key": "button",
+        "id": "menu",
+        "label": "签种",
+        "action": "command",
+        "value": "灵签列表",
+        "style": "success",
+        "row": 0
+      },
+      {
+        "__template_key": "button",
+        "id": "yuelao",
+        "label": "月老",
+        "action": "command",
+        "value": "灵签 月老灵签",
+        "style": "primary",
+        "row": 1
+      },
+      {
+        "__template_key": "button",
+        "id": "caishen",
+        "label": "财神",
+        "action": "command",
+        "value": "灵签 财神灵签",
+        "style": "default",
+        "row": 1
+      },
+      {
+        "__template_key": "button",
+        "id": "guandi",
+        "label": "关帝",
+        "action": "command",
+        "value": "灵签 关帝灵签",
+        "style": "default",
+        "row": 1
+      },
+      {
+        "__template_key": "button",
+        "id": "guanyin",
+        "label": "观音",
+        "action": "command",
+        "value": "灵签 观音灵签",
+        "style": "default",
+        "row": 1
+      }
+    ],
+    "templates": {
+      "button": {
+        "name": "按钮",
+        "display_item": "label",
+        "hide_hint_in_list": true,
+        "items": {
+          "id": {
+            "description": "按钮标识",
+            "type": "string",
+            "default": "btn",
+            "hint": "同一份配置里不要重复，仅用于区分按钮。"
+          },
+          "label": {
+            "description": "按钮文字",
+            "type": "string",
+            "default": "按钮",
+            "hint": "显示在按钮上的文字，建议 2-3 个字，最多 20 字。"
+          },
+          "action": {
+            "description": "动作类型",
+            "type": "string",
+            "default": "command",
+            "options": [
+              "command",
+              "input",
+              "link",
+              "callback"
+            ],
+            "hint": "command=点击直接发送指令；input=只填入输入框等用户确认；link=打开网页（仅 https）；callback=由插件处理。"
+          },
+          "value": {
+            "description": "动作内容",
+            "type": "string",
+            "default": "灵签",
+            "hint": "command/input 填指令或文字（如 灵签、灵签 月老灵签、灵签列表）；link 填 https 网址；callback 填要执行的指令。"
+          },
+          "style": {
+            "description": "按钮样式",
+            "type": "string",
+            "default": "primary",
+            "options": [
+              "default",
+              "primary",
+              "success",
+              "danger"
+            ],
+            "hint": "QQ 实际只有 4 档渲染：primary=蓝底白字，success=蓝色描边，default=灰色描边，danger=白底红字。"
+          },
+          "row": {
+            "description": "所在行号",
+            "type": "int",
+            "default": 0,
+            "hint": "从 0 开始。相同行号的按钮排在同一行，最多 5 行，每行最多 5 个。"
+          }
+        }
+      }
+    }
+  }
+}

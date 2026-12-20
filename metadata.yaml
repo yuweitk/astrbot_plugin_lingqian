@@ -1,6 +1,6 @@
 name: astrbot_plugin_lingqian
 display_name: 天天灵签
 desc: 38种灵签/2616支签+文王神卦512卦，简体中文，支持按钮交互
-version: v1.4.1
+version: v1.4.2
 author: 雨爲
 repo: https://github.com/yuweitk/astrbot_plugin_lingqian

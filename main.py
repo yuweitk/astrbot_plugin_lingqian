@@ -107,7 +107,7 @@ def wenwang_recno(wz: int, bw: int) -> int:
     "astrbot_plugin_lingqian",
     "雨爲",
     "天天灵签：38 种灵签和文王神卦，支持按钮交互",
-    "v1.4.1",
+    "v1.4.2",
 )
 class LingqianPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig | None = None):
